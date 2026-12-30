@@ -143,6 +143,7 @@ require get_template_directory() . '/inc/custom-header.php';
 require get_template_directory() . '/inc/updater.php';
 require get_template_directory() . '/inc/migrate.php';
 require get_template_directory() . '/inc/footer.php';
+require get_template_directory() . '/inc/post-list.php';
 
 /**
  * Registers block patterns and pattern categories.
@@ -222,7 +223,7 @@ function twentytwelve_scripts_styles() {
 	wp_enqueue_style( 'twentytwelve-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
 
 	// Theme block stylesheet.
-	wp_enqueue_style( 'twentytwelve-block-style', get_template_directory_uri() . '/css/blocks.css', array( 'twentytwelve-style' ), '20251031' );
+	wp_enqueue_style( 'twentytwelve-block-style', get_template_directory_uri() . '/css/blocks.css', array( 'twentytwelve-style' ), wp_get_theme()->get( 'Version' ) );
 
 	// Small screen layout.
 	wp_enqueue_style( 'twelve-custom-mobile', get_template_directory_uri() . '/css/mobile.css', array( 'twentytwelve-block-style' ), wp_get_theme()->get( 'Version' ), 'screen and (max-width: 599.98px)' );
@@ -239,7 +240,7 @@ add_action( 'wp_enqueue_scripts', 'twentytwelve_scripts_styles' );
  */
 function twentytwelve_block_editor_styles() {
 	// Block styles.
-	wp_enqueue_style( 'twentytwelve-block-editor-style', get_template_directory_uri() . '/css/editor-blocks.css', array(), '20260324' );
+	wp_enqueue_style( 'twentytwelve-block-editor-style', get_template_directory_uri() . '/css/editor-blocks.css', array(), wp_get_theme()->get( 'Version' ) );
 	// Add custom fonts.
 	$font_version = ( 0 === strpos( (string) twentytwelve_get_font_url(), get_template_directory_uri() . '/' ) ) ? '20230328' : null;
 	wp_enqueue_style( 'twentytwelve-fonts', twentytwelve_get_font_url(), array(), $font_version );
@@ -555,18 +556,14 @@ if ( ! function_exists( 'twentytwelve_entry_meta' ) ) :
 	/**
 	 * Sets up post entry meta.
 	 *
-	 * Prints HTML with meta information for current post: categories, tags, permalink, author, and date.
+	 * Prints the date, categories and author shown below the post title.
 	 *
 	 * Create your own twentytwelve_entry_meta() to override in a child theme.
 	 *
 	 * @since Twenty Twelve 1.0
 	 */
 	function twentytwelve_entry_meta() {
-		$categories_list = get_the_category_list( wp_get_list_item_separator() );
-
-		$tags_list = get_the_tag_list( '', wp_get_list_item_separator() );
-
-		$date = sprintf(
+		printf(
 			'<a href="%1$s" title="%2$s" rel="bookmark"><time class="entry-date" datetime="%3$s">%4$s</time></a>',
 			esc_url( get_permalink() ),
 			esc_attr( get_the_time() ),
@@ -574,31 +571,17 @@ if ( ! function_exists( 'twentytwelve_entry_meta' ) ) :
 			esc_html( get_the_date() )
 		);
 
-		$author = sprintf(
-			'<span class="author vcard"><a class="url fn n" href="%1$s" title="%2$s" rel="author">%3$s</a></span>',
+		$categories_list = get_the_category_list( wp_get_list_item_separator() );
+		if ( $categories_list ) {
+			echo ' <span class="cat-links">' . $categories_list . '</span>';
+		}
+
+		printf(
+			' <span class="by-author"><span class="author vcard"><a class="url fn n" href="%1$s" title="%2$s" rel="author">%3$s</a></span></span>',
 			esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
 			/* translators: %s: Author display name. */
 			esc_attr( sprintf( __( 'View all posts by %s', 'twentytwelve' ), get_the_author() ) ),
 			get_the_author()
-		);
-
-		if ( $tags_list && ! is_wp_error( $tags_list ) ) {
-			/* translators: 1: Category name, 2: Tag name, 3: Date, 4: Author display name. */
-			$utility_text = __( 'This entry was posted in %1$s and tagged %2$s on %3$s<span class="by-author"> by %4$s</span>.', 'twentytwelve' );
-		} elseif ( $categories_list ) {
-			/* translators: 1: Category name, 3: Date, 4: Author display name. */
-			$utility_text = __( 'This entry was posted in %1$s on %3$s<span class="by-author"> by %4$s</span>.', 'twentytwelve' );
-		} else {
-			/* translators: 3: Date, 4: Author display name. */
-			$utility_text = __( 'This entry was posted on %3$s<span class="by-author"> by %4$s</span>.', 'twentytwelve' );
-		}
-
-		printf(
-			$utility_text,
-			$categories_list,
-			$tags_list,
-			$date,
-			$author
 		);
 	}
 endif;

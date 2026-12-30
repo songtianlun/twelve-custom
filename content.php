@@ -30,11 +30,12 @@
 				<a href="<?php the_permalink(); ?>" rel="bookmark"><?php the_title(); ?></a>
 			</h1>
 			<?php endif; // is_single() ?>
-			<?php if ( comments_open() ) : ?>
-				<div class="comments-link">
-					<?php comments_popup_link( '<span class="leave-reply">' . __( 'Leave a reply', 'twentytwelve' ) . '</span>', __( '1 Reply', 'twentytwelve' ), __( '% Replies', 'twentytwelve' ) ); ?>
-				</div><!-- .comments-link -->
-			<?php endif; // comments_open() ?>
+			<div class="entry-meta">
+				<?php twentytwelve_entry_meta(); ?>
+				<?php if ( comments_open() ) : ?>
+				<span class="comments-link"><?php comments_popup_link( '<span class="leave-reply">' . __( 'Leave a reply', 'twentytwelve' ) . '</span>', __( '1 Reply', 'twentytwelve' ), __( '% Replies', 'twentytwelve' ) ); ?></span>
+				<?php endif; // comments_open() ?>
+			</div><!-- .entry-meta -->
 		</header><!-- .entry-header -->
 
 		<?php if ( is_search() ) : // Only display excerpts for search. ?>
@@ -43,7 +44,13 @@
 		</div><!-- .entry-summary -->
 		<?php else : ?>
 		<div class="entry-content">
-			<?php the_content( __( 'Continue reading <span class="meta-nav">&rarr;</span>', 'twentytwelve' ) ); ?>
+			<?php
+			if ( is_singular() ) {
+				the_content();
+			} else {
+				twelve_custom_the_list_content();
+			}
+			?>
 			<?php
 			wp_link_pages(
 				array(
@@ -56,7 +63,7 @@
 		<?php endif; ?>
 
 		<footer class="entry-meta">
-			<?php twentytwelve_entry_meta(); ?>
+			<?php the_tags( '<span class="tag-links">', ' ', '</span>' ); ?>
 			<?php edit_post_link( __( 'Edit', 'twentytwelve' ), '<span class="edit-link">', '</span>' ); ?>
 			<?php
 			// If a user has filled out their description and this is a multi-author blog, show a bio on their entries.
