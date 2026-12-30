@@ -5,7 +5,7 @@ Update URI: https://github.com/songtianlun/twelve-custom
 Author: songtianlun, the WordPress team
 Author URI: https://github.com/songtianlun
 Description: A customized standalone theme based on Twenty Twelve 4.9 by the WordPress team.
-Version: 1.5.0
+Version: 1.5.1
 Tested up to: 7.1
 Requires at least: 5.8
 Requires PHP: 7.4
@@ -1575,6 +1575,27 @@ img#wpstats {
 /* Add "lk-plain" to leave out the site icons */
 .lk-plain img {
 	display: none;
+}
+
+/* Simple Yearly Archive: collapsible years, see inc/yearly-archive.php */
+.sya_year {
+	border-bottom: 1px solid #ededed;
+}
+.sya_year summary {
+	cursor: pointer;
+	font-size: 18px;
+	font-size: 1.285714286rem;
+	font-weight: bold;
+	padding: 12px 0;
+}
+.sya_year summary:hover {
+	color: #21759b;
+}
+.sya_yearcount,
+.sya_date,
+.sya_comments {
+	color: #757575;
+	font-weight: normal;
 }
 
 /* Leaflet maps: undo the borders and shadows given to content images */

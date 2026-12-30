@@ -45,38 +45,16 @@ function twelve_custom_footer_get( $name ) {
  * @param WP_Customize_Manager $wp_customize Customizer object.
  */
 function twelve_custom_footer_customize( $wp_customize ) {
-	$sanitizers = array(
-		'checkbox' => 'wp_validate_boolean',
-		'text'     => 'sanitize_text_field',
-		'url'      => 'esc_url_raw',
-	);
-
-	$wp_customize->add_section(
+	twelve_custom_add_section(
+		$wp_customize,
 		'twelve_custom_footer',
 		array(
 			'title'       => '页脚设置',
 			'description' => '备案号留空时不显示。',
 			'priority'    => 130,
-		)
+		),
+		twelve_custom_footer_settings()
 	);
-
-	foreach ( twelve_custom_footer_settings() as $name => $setting ) {
-		$wp_customize->add_setting(
-			$name,
-			array(
-				'default'           => $setting[2],
-				'sanitize_callback' => $sanitizers[ $setting[1] ],
-			)
-		);
-		$wp_customize->add_control(
-			$name,
-			array(
-				'section' => 'twelve_custom_footer',
-				'label'   => $setting[0],
-				'type'    => $setting[1],
-			)
-		);
-	}
 }
 add_action( 'customize_register', 'twelve_custom_footer_customize' );
 

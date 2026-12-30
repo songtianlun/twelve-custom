@@ -70,17 +70,18 @@ function twelve_custom_split_blocks( $html ) {
  * @return string Opening of the post, '' if it does not start with anything short enough.
  */
 function twelve_custom_opening( $html ) {
+	$target  = twelve_custom_reading_get( 'list_opening_length' );
 	$opening = array();
 	$length  = 0;
 
 	foreach ( twelve_custom_split_blocks( $html ) as $block ) {
 		$block_length = twelve_custom_text_length( $block );
-		if ( $length + $block_length > 400 ) {
+		if ( $length + $block_length > 2 * $target ) {
 			break;
 		}
 		$opening[] = $block;
 		$length   += $block_length;
-		if ( $length >= 200 ) {
+		if ( $length >= $target ) {
 			break;
 		}
 	}
@@ -100,14 +101,14 @@ function twelve_custom_opening( $html ) {
 function twelve_custom_the_list_content() {
 	$more_text = __( 'Continue reading <span class="meta-nav">&rarr;</span>', 'twentytwelve' );
 
-	if ( post_password_required() || false !== strpos( get_post()->post_content, '<!--more' ) ) {
+	if ( ! twelve_custom_reading_get( 'list_shorten' ) || post_password_required() || false !== strpos( get_post()->post_content, '<!--more' ) ) {
 		the_content( $more_text );
 		return;
 	}
 
 	/** This filter is documented in wp-includes/post-template.php */
 	$content = str_replace( ']]>', ']]&gt;', apply_filters( 'the_content', get_the_content() ) );
-	if ( twelve_custom_text_length( $content ) <= 500 ) {
+	if ( twelve_custom_text_length( $content ) <= twelve_custom_reading_get( 'list_full_length' ) ) {
 		echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- Same as the_content().
 		return;
 	}
@@ -115,9 +116,12 @@ function twelve_custom_the_list_content() {
 	$opening = has_excerpt() ? wpautop( get_the_excerpt() ) : twelve_custom_opening( $content );
 	if ( '' === $opening ) {
 		$text    = trim( (string) preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $content ), ENT_QUOTES, 'UTF-8' ) ) );
-		$opening = '<p>' . esc_html( mb_substr( $text, 0, 200, 'UTF-8' ) ) . '&hellip;</p>';
+		$opening = '<p>' . esc_html( mb_substr( $text, 0, twelve_custom_reading_get( 'list_opening_length' ), 'UTF-8' ) ) . '&hellip;</p>';
 	}
 
 	echo $opening; // phpcs:ignore WordPress.Security.EscapeOutput -- Same as the_content().
+	if ( rtrim( $opening ) === rtrim( $content ) ) {
+		return; // Nothing was left out.
+	}
 	printf( '<p class="more-link-wrap"><a href="%s" class="more-link">%s</a></p>', esc_url( get_permalink() ), wp_kses_post( $more_text ) );
 }
