@@ -16,6 +16,7 @@
 function twelve_custom_add_section( $wp_customize, $section, $args, $settings ) {
 	$sanitizers = array(
 		'checkbox' => 'wp_validate_boolean',
+		'code'     => '', // Kept as is, so it needs the unfiltered_html capability below.
 		'number'   => 'twelve_custom_sanitize_number',
 		'text'     => 'sanitize_text_field',
 		'url'      => 'esc_url_raw',
@@ -24,10 +25,14 @@ function twelve_custom_add_section( $wp_customize, $section, $args, $settings ) 
 	$wp_customize->add_section( $section, $args );
 
 	foreach ( $settings as $name => $setting ) {
+		$is_code = 'code' === $setting[1];
+
 		$wp_customize->add_setting(
 			$name,
 			array(
 				'default'           => $setting[2],
+				'capability'        => $is_code ? 'unfiltered_html' : 'edit_theme_options',
+				'transport'         => $is_code ? 'postMessage' : 'refresh',
 				'sanitize_callback' => $sanitizers[ $setting[1] ],
 			)
 		);
@@ -36,7 +41,7 @@ function twelve_custom_add_section( $wp_customize, $section, $args, $settings ) 
 			array(
 				'section'     => $section,
 				'label'       => $setting[0],
-				'type'        => $setting[1],
+				'type'        => $is_code ? 'textarea' : $setting[1],
 				'description' => $setting[3] ?? '',
 				'input_attrs' => 'number' === $setting[1] ? array( 'min' => 1 ) : array(),
 			)
