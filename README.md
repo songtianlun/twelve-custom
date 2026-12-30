@@ -31,6 +31,11 @@ GitHub Actions 会自动打包并发布 Release。版本号与 tag 不一致时�
 
 WP 后台「外观 → 主题更新」：可以立即检查、一键更新，也可以开启自动更新。
 
+服务器下载 GitHub 较慢时，可在同一页面填写「GitHub 镜像」，例如 Xget 实例 `https://xget.example.com/`。
+下载更新包时优先走镜像，失败时自动直连；检查更新始终直连 GitHub。
+
+每次更新前会把当前版本备份到 `wp-content/twelve-custom-backups`，保留最近 3 个，可在同一页面回滚。
+
 不要直接修改服务器上的主题文件，更新时会被覆盖。
 
 ## 许可
