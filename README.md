@@ -14,15 +14,20 @@
 2. 打同版本号的 tag 并推送：
 
 ```bash
-git tag v1.0.1
-git push origin main v1.0.1
+git tag v1.1.1
+git push origin main v1.1.1
 ```
 
 GitHub Actions 会自动打包并发布 Release。版本号与 tag 不一致时会报错，不会发布。
 
+重推同一个 tag（`git tag -f v1.1.1 && git push -f origin v1.1.1`）会替换该 Release 的 zip，
+但已装此版本的网站不会收到更新提示。要让网站更新，请发布新版本号。
+
 ## 更新网站
 
-WP 后台「仪表盘 → 更新 → 再次检查」，然后更新主题。不要直接修改服务器上的主题文件，更新时会被覆盖。
+WP 后台「外观 → 主题更新」：可以立即检查、一键更新，也可以开启自动更新。
+
+不要直接修改服务器上的主题文件，更新时会被覆盖。
 
 ## 许可
 

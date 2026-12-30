@@ -7,19 +7,46 @@
 
 require_once __DIR__ . '/plugin-update-checker/plugin-update-checker.php';
 
-$twelve_custom_updater = \YahnisElsts\PluginUpdateChecker\v6\PucFactory::buildUpdateChecker(
-	'https://github.com/songtianlun/twelve-custom/',
-	get_template_directory() . '/functions.php',
-	'twelve-custom'
-);
+/**
+ * Returns the update checker, creating it on first use.
+ *
+ * @return \YahnisElsts\PluginUpdateChecker\v6p0\Vcs\ThemeUpdateChecker
+ */
+function twelve_custom_updater() {
+	static $updater = null;
 
-// Install the packaged zip attached to the release, not GitHub's source archive.
-$twelve_custom_updater->getVcsApi()->enableReleaseAssets( '/^twelve-custom\.zip$/' );
+	if ( null === $updater ) {
+		$updater = \YahnisElsts\PluginUpdateChecker\v6\PucFactory::buildUpdateChecker(
+			'https://github.com/songtianlun/twelve-custom/',
+			get_template_directory() . '/functions.php',
+			'twelve-custom'
+		);
 
-// Only published releases count: never fall back to bare tags or a branch.
-$twelve_custom_updater->addFilter(
-	'vcs_update_detection_strategies',
-	static function ( $strategies ) {
-		return array_intersect_key( $strategies, array( 'latest_release' => true ) );
+		// Install the packaged zip attached to the release, not GitHub's source archive.
+		$updater->getVcsApi()->enableReleaseAssets( '/^twelve-custom\.zip$/' );
+
+		// Only published releases count: never fall back to bare tags or a branch.
+		$updater->addFilter(
+			'vcs_update_detection_strategies',
+			static function ( $strategies ) {
+				return array_intersect_key( $strategies, array( 'latest_release' => true ) );
+			}
+		);
+
+		// The default of 3 seconds is too short for servers with a slow route to GitHub.
+		$updater->addFilter(
+			'request_update_options',
+			static function ( $options ) {
+				$options['timeout'] = 15;
+				return $options;
+			}
+		);
 	}
-);
+
+	return $updater;
+}
+twelve_custom_updater();
+
+if ( is_admin() ) {
+	require __DIR__ . '/update-page.php';
+}
