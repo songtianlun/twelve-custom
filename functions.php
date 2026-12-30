@@ -205,7 +205,7 @@ function twentytwelve_scripts_styles() {
 		'twentytwelve-navigation',
 		get_template_directory_uri() . '/js/navigation.js',
 		array( 'jquery' ),
-		'20250303',
+		wp_get_theme()->get( 'Version' ),
 		array(
 			'in_footer' => false, // Because involves header.
 			'strategy'  => 'defer',
@@ -223,6 +223,9 @@ function twentytwelve_scripts_styles() {
 
 	// Theme block stylesheet.
 	wp_enqueue_style( 'twentytwelve-block-style', get_template_directory_uri() . '/css/blocks.css', array( 'twentytwelve-style' ), '20251031' );
+
+	// Small screen layout.
+	wp_enqueue_style( 'twelve-custom-mobile', get_template_directory_uri() . '/css/mobile.css', array( 'twentytwelve-block-style' ), wp_get_theme()->get( 'Version' ), 'screen and (max-width: 599.98px)' );
 
 	// Register the Internet Explorer specific stylesheet.
 	wp_register_style( 'twentytwelve-ie', false, array( 'twentytwelve-style' ) );

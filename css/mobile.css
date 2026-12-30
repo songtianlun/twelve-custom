@@ -1,0 +1,189 @@
+/*
+ * Small screen layout. Only loaded below 600px, where the desktop
+ * navigation in style.css takes over (see functions.php).
+ */
+
+/* Header: title on one side, menu button on the other */
+.site {
+	padding: 0 16px;
+}
+.site-header {
+	padding: 12px 0;
+	position: relative;
+}
+.site-header hgroup {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 44px;
+	padding-inline-end: 104px;
+}
+.site-header h1,
+.site-header h2 {
+	text-align: start;
+}
+.site-header h1 {
+	font-size: 22px;
+	margin-bottom: 0;
+}
+.header-image {
+	margin-top: 12px;
+}
+.site-content {
+	margin-top: 12px;
+}
+
+/* Menu button */
+.menu-toggle,
+.menu-toggle:hover,
+.menu-toggle:focus,
+.menu-toggle:active,
+.menu-toggle.toggled-on {
+	align-items: center;
+	background: #f4f4f4;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	box-shadow: none;
+	color: #444;
+	display: flex;
+	font-size: 15px;
+	gap: 8px;
+	inset-inline-end: 0;
+	min-height: 44px;
+	padding: 0 14px;
+	position: absolute;
+	top: 12px;
+}
+.menu-toggle::before {
+	background: linear-gradient(currentColor 2px, transparent 2px 5px, currentColor 5px 7px, transparent 7px 10px, currentColor 10px);
+	content: "";
+	height: 12px;
+	width: 16px;
+}
+.menu-toggle.toggled-on::before {
+	background:
+		linear-gradient(45deg, transparent 46%, currentColor 46% 54%, transparent 54%),
+		linear-gradient(-45deg, transparent 46%, currentColor 46% 54%, transparent 54%);
+	height: 16px;
+}
+.menu-toggle:focus-visible,
+.submenu-toggle:focus-visible,
+.main-navigation a:focus-visible {
+	outline: 2px solid #21759b;
+	outline-offset: -2px;
+}
+
+/* Menu: full-width rows, submenus open with their own button */
+.main-navigation {
+	margin-top: 0;
+	text-align: start;
+}
+.main-navigation ul.nav-menu.toggled-on {
+	border-top: 1px solid #e6e6e6;
+	display: block;
+	margin-top: 12px;
+}
+.main-navigation li {
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 16px;
+	margin: 0;
+}
+.main-navigation li a {
+	border-bottom: 1px solid #ededed;
+	box-sizing: border-box;
+	color: #444;
+	flex: 1;
+	line-height: 1.5;
+	min-height: 48px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	padding: 12px 8px;
+	text-decoration: none;
+}
+.main-navigation li a:active {
+	background: #f4f4f4;
+}
+.main-navigation .current-menu-item > a,
+.main-navigation .current_page_item > a {
+	color: #21759b;
+	font-weight: bold;
+}
+.main-navigation li ul {
+	background: #fafafa;
+	display: none;
+	flex-basis: 100%;
+	margin: 0;
+	padding-inline-start: 16px;
+}
+.main-navigation li.submenu-open > ul {
+	display: block;
+}
+.submenu-toggle,
+.submenu-toggle:hover,
+.submenu-toggle:active {
+	background: none;
+	border: solid #ededed;
+	border-width: 0 0 1px;
+	border-inline-start-width: 1px;
+	border-radius: 0;
+	box-shadow: none;
+	color: #444;
+	padding: 0;
+	width: 52px;
+}
+.submenu-toggle::before {
+	border: solid currentColor;
+	border-width: 0 2px 2px 0;
+	content: "";
+	display: block;
+	height: 8px;
+	margin: -4px auto 0;
+	transform: rotate(45deg);
+	width: 8px;
+}
+.submenu-open > .submenu-toggle::before {
+	margin-top: 4px;
+	transform: rotate(-135deg);
+}
+
+/* Reading */
+.entry-content,
+.entry-summary,
+.mu_register,
+.comment-content {
+	font-size: 16px;
+}
+.entry-content p,
+.entry-summary p,
+.comment-content p {
+	line-height: 1.75;
+	overflow-wrap: anywhere;
+}
+
+/* Forms: iOS zooms the page when a focused field is smaller than 16px */
+input:not([type="submit"]):not([type="button"]):not([type="reset"]),
+textarea,
+select {
+	font-size: 16px;
+}
+#respond input[type="submit"] {
+	font-size: 15px;
+	min-height: 44px;
+	padding: 0 20px;
+}
+
+/* Tighter gaps between the post, comments and widgets */
+.site-content article {
+	margin-bottom: 40px;
+}
+.comments-area article {
+	margin-top: 24px;
+	margin-bottom: 24px;
+}
+.widget-area .widget {
+	margin-bottom: 32px;
+}
+footer[role="contentinfo"] {
+	line-height: 2.6;
+}
