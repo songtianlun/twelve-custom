@@ -144,6 +144,7 @@ require get_template_directory() . '/inc/updater.php';
 require get_template_directory() . '/inc/migrate.php';
 require get_template_directory() . '/inc/settings.php';
 require get_template_directory() . '/inc/footer.php';
+require get_template_directory() . '/inc/custom-code.php';
 require get_template_directory() . '/inc/post-list.php';
 require get_template_directory() . '/inc/yearly-archive.php';
 
