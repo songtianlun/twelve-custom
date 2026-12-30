@@ -43,6 +43,31 @@
 			menu.className += ' toggled-on';
 		}
 	};
+
+	// Give each submenu its own button, so the parent link stays a normal link. Only shown on small screens.
+	menu.querySelectorAll( 'li > ul' ).forEach( function( submenu, index ) {
+		var item   = submenu.parentNode,
+			link   = item.querySelector( 'a' ),
+			toggle = document.createElement( 'button' );
+
+		function setOpen( open ) {
+			item.classList.toggle( 'submenu-open', open );
+			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		}
+
+		submenu.id = submenu.id || menu.id + '-submenu-' + index;
+		toggle.type = 'button';
+		toggle.className = 'submenu-toggle';
+		toggle.setAttribute( 'aria-label', link ? link.textContent : '' );
+		toggle.setAttribute( 'aria-controls', submenu.id );
+		toggle.onclick = function() {
+			setOpen( ! item.classList.contains( 'submenu-open' ) );
+		};
+		item.insertBefore( toggle, submenu );
+
+		// Start with the branch of the current page open.
+		setOpen( item.matches( '.current-menu-ancestor, .current_page_ancestor' ) );
+	} );
 } )();
 
 // Better focus for hidden submenu items for accessibility.
@@ -52,13 +77,26 @@
 	} );
 
   if ( 'ontouchstart' in window ) {
-    $('body').on( 'touchstart.twentytwelve',  '.menu-item-has-children > a, .page_item_has_children > a', function( e ) {
+    // Not bound to body: browsers treat touchstart there as passive and ignore preventDefault().
+    $( '.main-navigation' ).on( 'touchstart.twentytwelve',  '.menu-item-has-children > a, .page_item_has_children > a', function( e ) {
+      // Small screens have submenu buttons, so a tap on the link just follows it.
+      if ( ! window.matchMedia( '(min-width: 600px)' ).matches ) {
+        return;
+      }
+
       var el = $( this ).parent( 'li' );
 
       if ( ! el.hasClass( 'focus' ) ) {
         e.preventDefault();
         el.toggleClass( 'focus' );
         el.siblings( '.focus').removeClass( 'focus' );
+      }
+    } );
+
+    // Close open submenus when tapping elsewhere.
+    $( document ).on( 'touchstart.twentytwelve', function( e ) {
+      if ( ! $( e.target ).closest( '.main-navigation' ).length ) {
+        $( '.main-navigation .focus' ).removeClass( 'focus' );
       }
     } );
   }
