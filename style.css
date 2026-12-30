@@ -5,7 +5,7 @@ Update URI: https://github.com/songtianlun/twelve-custom
 Author: songtianlun, the WordPress team
 Author URI: https://github.com/songtianlun
 Description: A customized standalone theme based on Twenty Twelve 4.9 by the WordPress team.
-Version: 1.4.0
+Version: 1.5.0
 Tested up to: 7.1
 Requires at least: 5.8
 Requires PHP: 7.4
@@ -712,6 +712,10 @@ footer[role="contentinfo"] a:hover {
 
 .entry-meta {
 	clear: both;
+	font-size: 13px;
+	font-size: 0.928571429rem;
+	line-height: 1.846153846;
+	color: #757575;
 }
 .entry-header {
 	margin-bottom: 24px;
@@ -722,9 +726,9 @@ footer[role="contentinfo"] a:hover {
 	margin-bottom: 1.714285714rem;
 }
 .entry-header .entry-title {
-	font-size: 20px;
-	font-size: 1.428571429rem;
-	line-height: 1.2;
+	font-size: 22px;
+	font-size: 1.571428571rem;
+	line-height: 1.35;
 	font-weight: normal;
 }
 .entry-header .entry-title a {
@@ -735,13 +739,26 @@ footer[role="contentinfo"] a:hover {
 	margin-top: 1.714285714rem;
 	font-weight: normal;
 }
-.entry-header .comments-link {
-	margin-top: 24px;
-	margin-top: 1.714285714rem;
-	font-size: 13px;
-	font-size: 0.928571429rem;
-	line-height: 1.846153846;
-	color: #757575;
+.entry-header .entry-meta {
+	display: flex;
+	flex-wrap: wrap;
+	margin-top: 8px;
+	margin-top: 0.571428571rem;
+}
+.entry-header .entry-meta a {
+	text-decoration: none;
+}
+.entry-header .entry-meta > * + *::before {
+	content: "\00b7";
+	margin: 0 0.5em;
+}
+.tag-links a {
+	background: #f4f4f4;
+	border-radius: 3px;
+	display: inline-block;
+	margin: 0 4px 6px 0;
+	padding: 2px 10px;
+	text-decoration: none;
 }
 .comments-link a,
 .entry-meta a {
@@ -764,8 +781,11 @@ article.sticky .featured-post {
 }
 .entry-content,
 .entry-summary,
+.comment-content,
 .mu_register {
-	line-height: 1.714285714;
+	font-size: 16px;
+	font-size: 1.142857143rem;
+	line-height: 1.75;
 }
 .entry-content h1,
 .comment-content h1,
@@ -785,40 +805,40 @@ article.sticky .featured-post {
 }
 .entry-content h1,
 .comment-content h1 {
-	font-size: 21px;
-	font-size: 1.5rem;
-	line-height: 1.5;
+	font-size: 24px;
+	font-size: 1.714285714rem;
+	line-height: 1.4;
 }
 .entry-content h2,
 .comment-content h2,
 .mu_register h2 {
-	font-size: 18px;
-	font-size: 1.285714286rem;
-	line-height: 1.6;
+	font-size: 21px;
+	font-size: 1.5rem;
+	line-height: 1.4;
 }
 .entry-content h3,
 .comment-content h3 {
-	font-size: 16px;
-	font-size: 1.142857143rem;
-	line-height: 1.846153846;
+	font-size: 18px;
+	font-size: 1.285714286rem;
+	line-height: 1.5;
 }
 .entry-content h4,
 .comment-content h4 {
-	font-size: 14px;
-	font-size: 1rem;
-	line-height: 1.846153846;
+	font-size: 16px;
+	font-size: 1.142857143rem;
+	line-height: 1.5;
 }
 .entry-content h5,
 .comment-content h5 {
-	font-size: 13px;
-	font-size: 0.928571429rem;
-	line-height: 1.846153846;
+	font-size: 15px;
+	font-size: 1.071428571rem;
+	line-height: 1.5;
 }
 .entry-content h6,
 .comment-content h6 {
-	font-size: 12px;
-	font-size: 0.857142857rem;
-	line-height: 1.846153846;
+	font-size: 14px;
+	font-size: 1rem;
+	line-height: 1.5;
 }
 .entry-content p,
 .entry-summary p,
@@ -826,7 +846,7 @@ article.sticky .featured-post {
 .mu_register p {
 	margin: 0 0 24px;
 	margin: 0 0 1.714285714rem;
-	line-height: 1.714285714;
+	line-height: 1.75;
 }
 .entry-content a:visited,
 .comment-content a:visited {
@@ -842,7 +862,7 @@ article.sticky .featured-post {
 .mu_register ul {
 	margin: 0 0 24px;
 	margin: 0 0 1.714285714rem;
-	line-height: 1.714285714;
+	line-height: 1.75;
 }
 .entry-content ul ul,
 .comment-content ul ul,
@@ -871,11 +891,12 @@ article.sticky .featured-post {
 }
 .entry-content blockquote,
 .comment-content blockquote {
-	margin-bottom: 24px;
-	margin-bottom: 1.714285714rem;
-	padding: 24px;
-	padding: 1.714285714rem;
-	font-style: italic;
+	background: #f8f8f8;
+	border-inline-start: 4px solid #ddd;
+	margin: 0 0 16px;
+	margin: 0 0 1.142857143rem;
+	padding: 12px 20px;
+	padding: 0.857142857rem 1.428571429rem;
 }
 .entry-content blockquote p:last-child,
 .comment-content blockquote p:last-child {
@@ -883,28 +904,34 @@ article.sticky .featured-post {
 }
 .entry-content code,
 .comment-content code {
+	background: #f4f4f4;
+	border-radius: 3px;
 	font-family: Consolas, Monaco, Lucida Console, monospace;
-	font-size: 12px;
-	font-size: 0.857142857rem;
-	line-height: 2;
+	font-size: 0.875em;
+	line-height: inherit;
+	padding: 2px 5px;
 }
 .entry-content pre,
 .comment-content pre {
-	border: 1px solid #ededed;
-	color: #666;
+	background: #f7f7f7;
+	border: 1px solid #e6e6e6;
+	border-radius: 4px;
+	color: #444;
 	font-family: Consolas, Monaco, Lucida Console, monospace;
-	font-size: 12px;
-	font-size: 0.857142857rem;
-	line-height: 1.714285714;
+	font-size: 14px;
+	font-size: 1rem;
+	line-height: 1.6;
 	margin: 24px 0;
 	margin: 1.714285714rem 0;
 	overflow: auto;
-	padding: 24px;
-	padding: 1.714285714rem;
+	padding: 16px;
+	padding: 1.142857143rem;
 }
 .entry-content pre code,
 .comment-content pre code {
+	background: none;
 	display: block;
+	padding: 0;
 	font-size: inherit;
 }
 .entry-content abbr,
@@ -967,10 +994,10 @@ img.aligncenter,
 .entry-content table,
 .comment-content table {
 	border-bottom: 1px solid #ededed;
-	color: #757575;
-	font-size: 12px;
-	font-size: 0.857142857rem;
-	line-height: 2;
+	color: #666;
+	font-size: 14px;
+	font-size: 1rem;
+	line-height: 1.75;
 	margin: 0 0 24px;
 	margin: 0 0 1.714285714rem;
 	width: 100%;
@@ -1008,7 +1035,6 @@ footer.entry-meta {
 	font-size: 13px;
 	font-size: 0.928571429rem;
 	line-height: 1.846153846;
-	color: #757575;
 }
 .single-author .entry-meta .by-author {
 	display: none;
@@ -1515,6 +1541,55 @@ img#wpstats {
 	margin: 0 auto 1.714285714rem;
 }
 
+/* Very Simple Link Manager: lists with the class "my-links" as a grid */
+.my-links li ul {
+	display: grid;
+	gap: 8px;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	list-style: none;
+	margin: 0 0 2em;
+	padding: 0;
+}
+.my-links li ul li {
+	margin: 0;
+}
+.my-links li ul li a {
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	display: block;
+	overflow: hidden;
+	padding: 7px 12px;
+	text-decoration: none;
+	text-overflow: ellipsis;
+	transition: background .15s;
+	white-space: nowrap;
+}
+.my-links li ul li a:hover {
+	background: #f2f2f2;
+	border-color: #bbb;
+}
+.my-links > li > h2 {
+	font-size: 1.1em;
+	margin: 1.5em 0 .6em;
+}
+/* Add "lk-plain" to leave out the site icons */
+.lk-plain img {
+	display: none;
+}
+
+/* Leaflet maps: undo the borders and shadows given to content images */
+.leaflet-container img,
+.leaflet-container img.leaflet-tile,
+.leaflet-container img.leaflet-marker-icon,
+.leaflet-container img.leaflet-marker-shadow {
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	max-height: none !important;
+	max-width: none !important;
+	padding: 0 !important;
+}
+
 
 /* =Media queries
 -------------------------------------------------------------- */
@@ -1658,8 +1733,8 @@ img#wpstats {
 		display: none;
 	}
 	.entry-header .entry-title {
-		font-size: 22px;
-		font-size: 1.571428571rem;
+		font-size: 26px;
+		font-size: 1.857142857rem;
 	}
 	#respond form input[type="text"] {
 		width: 46.333333333%;

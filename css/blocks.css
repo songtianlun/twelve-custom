@@ -97,8 +97,9 @@ p.has-drop-cap:not(:focus)::first-letter {
 
 .wp-block-quote:not(.is-large):not(.is-style-large) {
 	border: 0;
-	padding: 24px;
-	padding: 1.714285714rem;
+	border-inline-start: 4px solid #ddd;
+	padding: 12px 20px;
+	padding: 0.857142857rem 1.428571429rem;
 }
 
 .wp-block-quote {
@@ -194,13 +195,6 @@ p.has-drop-cap:not(:focus)::first-letter {
 /*--------------------------------------------------------------
 3.0 Blocks - Formatting
 --------------------------------------------------------------*/
-
-/* Code */
-
-pre.wp-block-code {
-	border: 0;
-	padding: 0;
-}
 
 /* Pullquote */
 
@@ -404,6 +398,37 @@ pre.wp-block-code {
 
 .wp-block-latest-comments article {
 	margin-bottom: 0;
+}
+
+/* Search */
+
+.widget_search .wp-block-search {
+	max-width: 240px;
+}
+
+.wp-block-search__inside-wrapper {
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.wp-block-search__input {
+	box-sizing: border-box;
+	font-size: 14px;
+	height: 36px;
+	padding: 6px 10px !important;
+}
+
+.wp-block-search__button {
+	font-size: 14px;
+	height: 36px;
+	line-height: 1;
+	padding: 6px 14px !important;
+	white-space: nowrap;
+}
+
+.wp-block-search__label {
+	font-size: 13px;
+	margin-bottom: 4px;
 }
 
 /*--------------------------------------------------------------

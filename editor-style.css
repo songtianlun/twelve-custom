@@ -12,8 +12,8 @@ html .mceContentBody {
 body {
 	color: #444;
 	font-family: "Open Sans", Helvetica, Arial, sans-serif;
-	font-size: 14px;
-	font-size: 1rem;
+	font-size: 16px;
+	font-size: 1.142857143rem;
 	line-height: 1;
 	text-rendering: optimizeLegibility;
 	vertical-align: baseline;
@@ -35,30 +35,34 @@ h6 {
 	margin: 1.714285714rem 0;
 }
 h1 {
-	font-size: 21px;
-	font-size: 1.5rem;
-	line-height: 1.5;
+	font-size: 24px;
+	font-size: 1.714285714rem;
+	line-height: 1.4;
 }
 h2 {
-	font-size: 18px;
-	font-size: 1.285714286rem;
-	line-height: 1.6;
+	font-size: 21px;
+	font-size: 1.5rem;
+	line-height: 1.4;
 }
 h3 {
-	font-size: 16px;
-	font-size: 1.142857143rem;
+	font-size: 18px;
+	font-size: 1.285714286rem;
+	line-height: 1.5;
 }
 h4 {
-	font-size: 14px;
-	font-size: 1rem;
+	font-size: 16px;
+	font-size: 1.142857143rem;
+	line-height: 1.5;
 }
 h5 {
-	font-size: 13px;
-	font-size: 0.928571429rem;
+	font-size: 15px;
+	font-size: 1.071428571rem;
+	line-height: 1.5;
 }
 h6 {
-	font-size: 12px;
-	font-size: 0.857142857rem;
+	font-size: 14px;
+	font-size: 1rem;
+	line-height: 1.5;
 }
 hr {
 	background-color: #ccc;
@@ -73,7 +77,7 @@ hr {
 -------------------------------------------------------------- */
 
 p {
-	line-height: 1.714285714;
+	line-height: 1.75;
 	margin: 0 0 24px;
 	margin: 0 0 1.714285714rem;
 }
@@ -81,7 +85,7 @@ ul,
 ol {
 	margin: 0 0 24px;
 	margin: 0 0 1.714285714rem;
-	line-height: 1.714285714;
+	line-height: 1.75;
 	padding: 0;
 }
 ul {
@@ -110,7 +114,7 @@ dt {
 	margin-bottom: 1.714285714rem;
 }
 dd {
-	line-height: 1.714285714;
+	line-height: 1.75;
 	margin: 0 0 24px;
 	margin: 0 0 1.714285714rem;
 }
@@ -128,37 +132,47 @@ cite {
 big {
 	font-size: 128.571429%;
 }
-.mceContentBody blockquote {
-	font-style: italic !important;
+blockquote {
 	font-weight: normal;
-	margin: 0;
-	padding: 24px;
-	padding: 1.714285714rem;
+	background: #f8f8f8;
+	border-inline-start: 4px solid #ddd;
+	margin: 0 0 16px;
+	margin: 0 0 1.142857143rem;
+	padding: 12px 20px;
+	padding: 0.857142857rem 1.428571429rem;
 }
 pre {
-	border: 1px solid #ededed;
-	color: #666;
+	background: #f7f7f7;
+	border: 1px solid #e6e6e6;
+	border-radius: 4px;
+	color: #444;
 	font-family: Consolas, Monaco, Lucida Console, monospace;
-	font-size: 12px;
-	font-size: 0.857142857rem;
-	line-height: 1.714285714;
+	font-size: 14px;
+	font-size: 1rem;
+	line-height: 1.6;
 	margin: 24px 0;
 	margin: 1.714285714rem 0;
 	overflow: auto;
-	padding: 24px;
-	padding: 1.714285714rem;
+	padding: 16px;
+	padding: 1.142857143rem;
 }
 code,
 kbd,
 samp,
 var {
 	font-family: Consolas, Monaco, Lucida Console, monospace;
-	font-size: 12px;
-	font-size: 0.857142857rem;
-	line-height: 2;
+	font-size: 0.875em;
+	line-height: inherit;
+}
+code {
+	background: #f4f4f4;
+	border-radius: 3px;
+	padding: 2px 5px;
 }
 pre code {
+	background: none;
 	font-size: inherit;
+	padding: 0;
 }
 abbr,
 acronym,
@@ -168,7 +182,7 @@ dfn {
 }
 address {
 	display: block;
-	line-height: 1.714285714;
+	line-height: 1.75;
 	margin: 0 0 24px;
 	margin: 0 0 1.714285714rem;
 }
@@ -207,7 +221,7 @@ textarea {
 	font-family: inherit;
 	font-size: 12px;
 	font-size: 0.857142857rem;
-	line-height: 1.714285714;
+	line-height: 1.75;
 	padding: 10px;
 	padding: 0.714285714rem;
 	width: 96%;
