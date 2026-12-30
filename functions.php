@@ -138,12 +138,14 @@ add_action( 'after_setup_theme', 'twentytwelve_setup' );
 require get_template_directory() . '/inc/custom-header.php';
 
 /**
- * Twelve Custom: GitHub updates, settings migration and footer settings.
+ * Twelve Custom: GitHub updates, settings and additions to the templates.
  */
 require get_template_directory() . '/inc/updater.php';
 require get_template_directory() . '/inc/migrate.php';
+require get_template_directory() . '/inc/settings.php';
 require get_template_directory() . '/inc/footer.php';
 require get_template_directory() . '/inc/post-list.php';
+require get_template_directory() . '/inc/yearly-archive.php';
 
 /**
  * Registers block patterns and pattern categories.
