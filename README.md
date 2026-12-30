@@ -1,0 +1,30 @@
+# Twelve Custom
+
+基于 WordPress 官方主题 Twenty Twelve 4.9 的独立定制主题。
+
+## 安装
+
+从 [Releases](https://github.com/songtianlun/twelve-custom/releases/latest) 下载 `twelve-custom.zip`，在 WP 后台「外观 → 主题 → 安装主题 → 上传主题」中安装。
+
+从 Twenty Twelve 切换过来时，页眉图片、颜色、背景和额外 CSS 会自动迁移。
+
+## 发布新版本
+
+1. 修改 `style.css` 中的 `Version`，提交
+2. 打同版本号的 tag 并推送：
+
+```bash
+git tag v1.0.1
+git push origin main v1.0.1
+```
+
+GitHub Actions 会自动打包并发布 Release。版本号与 tag 不一致时会报错，不会发布。
+
+## 更新网站
+
+WP 后台「仪表盘 → 更新 → 再次检查」，然后更新主题。不要直接修改服务器上的主题文件，更新时会被覆盖。
+
+## 许可
+
+GPLv2 或更高版本。原主题版权归 WordPress team 所有，资源授权见 `readme.txt`。
+`inc/plugin-update-checker` 为 [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) 6.0，MIT 许可。

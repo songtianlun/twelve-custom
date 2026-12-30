@@ -54,14 +54,10 @@ function twentytwelve_setup() {
 	 * If you're building a theme based on Twenty Twelve, use a find and replace
 	 * to change 'twentytwelve' to the name of your theme in all the template files.
 	 *
-	 * Manual loading of text domain is not required after the introduction of
-	 * just in time translation loading in WordPress version 4.6.
-	 *
-	 * @ticket 58318
+	 * Twelve Custom keeps the original text domain and bundles its translations,
+	 * so they still work after the original theme has been deleted.
 	 */
-	if ( version_compare( $GLOBALS['wp_version'], '4.6', '<' ) ) {
-		load_theme_textdomain( 'twentytwelve' );
-	}
+	load_theme_textdomain( 'twentytwelve', get_template_directory() . '/languages' );
 
 	// This theme styles the visual editor with editor-style.css to match the theme style.
 	add_editor_style();
@@ -142,6 +138,12 @@ add_action( 'after_setup_theme', 'twentytwelve_setup' );
 require get_template_directory() . '/inc/custom-header.php';
 
 /**
+ * Twelve Custom: GitHub updates and settings migration from Twenty Twelve.
+ */
+require get_template_directory() . '/inc/updater.php';
+require get_template_directory() . '/inc/migrate.php';
+
+/**
  * Registers block patterns and pattern categories.
  *
  * @since Twenty Twelve 4.4
@@ -216,7 +218,7 @@ function twentytwelve_scripts_styles() {
 	}
 
 	// Loads our main stylesheet.
-	wp_enqueue_style( 'twentytwelve-style', get_stylesheet_uri(), array(), '20260819' );
+	wp_enqueue_style( 'twentytwelve-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
 
 	// Theme block stylesheet.
 	wp_enqueue_style( 'twentytwelve-block-style', get_template_directory_uri() . '/css/blocks.css', array( 'twentytwelve-style' ), '20251031' );
